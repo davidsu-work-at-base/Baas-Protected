@@ -1,0 +1,126 @@
+{
+  "name": "Recipe",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Name of the recipe"
+    },
+    "cuisine": {
+      "type": "string",
+      "enum": [
+        "italian",
+        "mexican",
+        "japanese",
+        "indian",
+        "french",
+        "thai",
+        "american",
+        "other"
+      ],
+      "enumColors": [
+        "green",
+        "red",
+        "pink",
+        "yellow",
+        "blue",
+        "purple",
+        "gray",
+        "gray"
+      ],
+      "description": "Cuisine the dish belongs to"
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": [
+        "easy",
+        "medium",
+        "hard"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "red"
+      ],
+      "default": "easy",
+      "description": "How hard the recipe is to cook"
+    },
+    "prep_minutes": {
+      "type": "number",
+      "description": "Preparation time in minutes"
+    },
+    "cook_minutes": {
+      "type": "number",
+      "description": "Cooking time in minutes"
+    },
+    "servings": {
+      "type": "number",
+      "default": 2,
+      "description": "How many people the recipe serves"
+    },
+    "ingredients": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of ingredients"
+    },
+    "steps": {
+      "type": "string",
+      "description": "Cooking instructions"
+    },
+    "image_url": {
+      "type": "string",
+      "description": "Photo of the finished dish"
+    },
+    "is_favorite": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the owner marked it as a favorite"
+    }
+  },
+  "required": [
+    "title"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
