@@ -5,7 +5,10 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Base44Logo } from "@/components/Base44Logo";
 import { navigateTo } from "@/lib/navigation";
-import { Plus, Trash2, CalendarDays } from "lucide-react";
+import { Plus, Trash2, CalendarDays, ChevronDown } from "lucide-react";
+
+const LOGO_URL =
+  "https://media.base44.com/images/public/6af5a3e0087e326888f580f2/01b49cd6a_logo.png";
 
 const Task = base44.entities.Task;
 
@@ -54,6 +57,22 @@ export default function TasksPage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-orange-50/30">
+      {/* Full-screen logo hero */}
+      <section className="flex min-h-[100svh] flex-col items-center justify-center px-6 text-center">
+        <img
+          src={LOGO_URL}
+          alt="App logo"
+          draggable={false}
+          className="h-auto w-full max-w-[min(80vw,520px)] select-none"
+        />
+        <div className="mt-10 flex flex-col items-center gap-2 text-slate-400">
+          <span className="text-[11px] font-medium uppercase tracking-[0.25em]">
+            Scroll down
+          </span>
+          <ChevronDown className="h-4 w-4 animate-bounce" />
+        </div>
+      </section>
+
       <div className="max-w-lg mx-auto px-6 py-16">
         {/* Header */}
         <div className="text-center mb-12">
